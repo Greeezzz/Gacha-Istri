@@ -303,13 +303,13 @@ const cancelAllAnimations = () => {
 
   return (
   <div className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950 text-white relative overflow-hidden">
-    {/* Animated Background Elements */}
+    {/* Animated Background Elements - Mobile Optimized */}
     <div className="fixed inset-0 overflow-hidden pointer-events-none">
-      {/* Floating particles */}
-      {[...Array(50)].map((_, i) => (
+      {/* Floating particles - Reduced for mobile */}
+      {[...Array(window.innerWidth < 768 ? 20 : 50)].map((_, i) => (
         <div
           key={i}
-          className="absolute opacity-20 animate-float"
+          className="absolute opacity-20 animate-float text-sm sm:text-base"
           style={{
             left: `${Math.random() * 100}%`,
             top: `${Math.random() * 100}%`,
@@ -321,50 +321,50 @@ const cancelAllAnimations = () => {
         </div>
       ))}
       
-      {/* Gradient orbs */}
-      <div className="absolute top-20 left-20 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-20 right-20 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
-      <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-yellow-500/5 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
+      {/* Gradient orbs - Mobile responsive */}
+      <div className="absolute top-10 left-10 sm:top-20 sm:left-20 w-32 h-32 sm:w-72 sm:h-72 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-10 right-10 sm:bottom-20 sm:right-20 w-40 h-40 sm:w-96 sm:h-96 bg-pink-500/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
+      <div className="absolute top-1/2 left-1/2 w-24 h-24 sm:w-64 sm:h-64 bg-yellow-500/5 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
     </div>
 
-    {/* Header */}
+    {/* Header - Mobile Responsive */}
     <div className="relative overflow-hidden border-b border-purple-500/20">
       <div className="absolute inset-0 bg-gradient-to-r from-purple-600/10 via-pink-600/10 to-purple-600/10 backdrop-blur-sm"></div>
-      <div className="relative z-10 text-center py-16">
+      <div className="relative z-10 text-center py-8 sm:py-16 px-4">
         <div className="mb-6">
-          <h1 className="text-7xl font-black mb-4 bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 bg-clip-text text-transparent animate-pulse drop-shadow-2xl">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black mb-4 bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 bg-clip-text text-transparent animate-pulse drop-shadow-2xl leading-tight">
             ✨ GACHA LEGENDS ✨
           </h1>
-          <div className="flex justify-center items-center gap-4 mb-4">
-            <div className="h-1 w-24 bg-gradient-to-r from-transparent via-purple-500 to-transparent"></div>
-            <span className="text-2xl">🎮</span>
-            <div className="h-1 w-24 bg-gradient-to-r from-transparent via-purple-500 to-transparent"></div>
+          <div className="flex justify-center items-center gap-2 sm:gap-4 mb-4">
+            <div className="h-1 w-12 sm:w-24 bg-gradient-to-r from-transparent via-purple-500 to-transparent"></div>
+            <span className="text-xl sm:text-2xl">🎮</span>
+            <div className="h-1 w-12 sm:w-24 bg-gradient-to-r from-transparent via-purple-500 to-transparent"></div>
           </div>
         </div>
-        <p className="text-xl text-gray-300 mb-4 font-medium">Summon legendary waifus and build your ultimate collection!</p>
-        <div className="flex justify-center gap-6 text-sm text-gray-400">
-          <span className="flex items-center gap-2"><span className="w-3 h-3 bg-yellow-400 rounded-full"></span>SSR: 1%</span>
-          <span className="flex items-center gap-2"><span className="w-3 h-3 bg-purple-500 rounded-full"></span>SR: 9%</span>
-          <span className="flex items-center gap-2"><span className="w-3 h-3 bg-blue-500 rounded-full"></span>R: 90%</span>
+        <p className="text-lg sm:text-xl text-gray-300 mb-4 font-medium px-4">Summon legendary waifus and build your ultimate collection!</p>
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-gray-400 px-4">
+          <span className="flex items-center gap-2"><span className="w-2 h-2 sm:w-3 sm:h-3 bg-yellow-400 rounded-full"></span>SSR: 1%</span>
+          <span className="flex items-center gap-2"><span className="w-2 h-2 sm:w-3 sm:h-3 bg-purple-500 rounded-full"></span>SR: 9%</span>
+          <span className="flex items-center gap-2"><span className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full"></span>R: 90%</span>
         </div>
       </div>
     </div>
 
-    <div className="max-w-7xl mx-auto px-6 pb-16">
-      {/* Pity Counter - Enhanced */}
-      <div className="text-center my-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 sm:pb-16">
+      {/* Pity Counter - Mobile Responsive */}
+      <div className="text-center my-8 sm:my-12">
         <div className="inline-block relative">
           <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 rounded-3xl blur-xl opacity-50 animate-pulse"></div>
           <div className="relative bg-gradient-to-r from-purple-600/20 via-pink-600/20 to-purple-600/20 backdrop-blur-md border border-purple-500/30 p-1 rounded-3xl">
-            <div className="bg-slate-900/80 backdrop-blur-sm px-8 py-6 rounded-2xl">
-              <div className="flex items-center justify-center gap-3 mb-3">
-                <span className="text-2xl">⭐</span>
-                <p className="text-xl font-bold">
-                  Pity Counter: <span className="text-yellow-400 text-2xl">{pity}</span> / 90
+            <div className="bg-slate-900/80 backdrop-blur-sm px-4 sm:px-8 py-4 sm:py-6 rounded-2xl">
+              <div className="flex items-center justify-center gap-2 sm:gap-3 mb-3">
+                <span className="text-lg sm:text-2xl">⭐</span>
+                <p className="text-lg sm:text-xl font-bold">
+                  Pity: <span className="text-yellow-400 text-xl sm:text-2xl">{pity}</span> / 90
                 </p>
-                <span className="text-2xl">⭐</span>
+                <span className="text-lg sm:text-2xl">⭐</span>
               </div>
-              <div className="w-80 bg-gray-800/50 rounded-full h-4 mx-auto border border-gray-600/50 overflow-hidden">
+              <div className="w-64 sm:w-80 bg-gray-800/50 rounded-full h-3 sm:h-4 mx-auto border border-gray-600/50 overflow-hidden">
                 <div 
                   className="bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 h-full rounded-full transition-all duration-500 relative overflow-hidden"
                   style={{ width: `${(pity / 90) * 100}%` }}
@@ -380,88 +380,94 @@ const cancelAllAnimations = () => {
         </div>
       </div>
 
-      {/* Action Buttons - Enhanced */}
-      <div className="flex gap-6 mb-12 flex-wrap justify-center">
+      {/* Action Buttons - Mobile Responsive */}
+      <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mb-8 sm:mb-12 px-4 sm:px-0">
         <button
-          className="group relative bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-10 py-5 rounded-2xl font-black text-xl hover:scale-110 transform transition-all duration-300 shadow-2xl hover:shadow-yellow-500/50 disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden"
+          className="group relative bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-6 sm:px-10 py-4 sm:py-5 rounded-2xl font-black text-lg sm:text-xl hover:scale-105 sm:hover:scale-110 transform transition-all duration-300 shadow-2xl hover:shadow-yellow-500/50 disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden w-full sm:w-auto"
           onClick={() => handleRoll(1)}
           disabled={isAnimating || isRevealing}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <div className="relative flex items-center gap-3">
-            <span className="text-2xl">🎲</span>
+          <div className="relative flex items-center justify-center gap-3">
+            <span className="text-xl sm:text-2xl">🎲</span>
             <span>Single Pull</span>
           </div>
         </button>
 
         <button
-          className="group relative bg-gradient-to-r from-purple-500 via-pink-500 to-purple-600 text-white px-10 py-5 rounded-2xl font-black text-xl hover:scale-110 transform transition-all duration-300 shadow-2xl hover:shadow-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden"
+          className="group relative bg-gradient-to-r from-purple-500 via-pink-500 to-purple-600 text-white px-6 sm:px-10 py-4 sm:py-5 rounded-2xl font-black text-lg sm:text-xl hover:scale-105 sm:hover:scale-110 transform transition-all duration-300 shadow-2xl hover:shadow-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden w-full sm:w-auto"
           onClick={() => handleRoll(10)}
           disabled={isAnimating || isRevealing}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <div className="relative flex items-center gap-3">
-            <span className="text-2xl">💎</span>
+          <div className="relative flex items-center justify-center gap-3">
+            <span className="text-xl sm:text-2xl">💎</span>
             <span>10x Pull</span>
-            <span className="text-sm bg-yellow-400 text-black px-2 py-1 rounded-full">+1 BONUS</span>
+            <span className="text-xs sm:text-sm bg-yellow-400 text-black px-2 py-1 rounded-full">+1 BONUS</span>
           </div>
         </button>
 
-        {(isRevealing || showPreReveal) && (
+        {/* Mobile-specific button layout */}
+        <div className="flex gap-2 sm:gap-4">
+          {(isRevealing || showPreReveal) && (
+            <button
+              className="group relative bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 sm:px-8 py-4 sm:py-5 rounded-2xl font-bold text-sm sm:text-lg hover:scale-105 transform transition-all duration-200 shadow-xl hover:shadow-green-500/50 flex-1 sm:flex-none"
+              onClick={handleSkip}
+            >
+              <div className="flex items-center justify-center gap-2">
+                <span className="text-lg sm:text-xl">⚡</span>
+                <span className="hidden sm:inline">Skip Animation</span>
+                <span className="sm:hidden">Skip</span>
+              </div>
+            </button>
+          )}
+
+          {(isAnimating || isRevealing || showPreReveal) && (
+            <button
+              className="group relative bg-gradient-to-r from-gray-700 to-gray-800 text-white px-4 sm:px-8 py-4 sm:py-5 rounded-2xl font-bold text-sm sm:text-lg hover:scale-105 transform transition-all duration-200 shadow-xl hover:shadow-gray-500/50 flex-1 sm:flex-none"
+              onClick={cancelAllAnimations}
+            >
+              <div className="flex items-center justify-center gap-2">
+                <span className="text-lg sm:text-xl">🛑</span>
+                <span className="hidden sm:inline">Cancel</span>
+                <span className="sm:hidden">Stop</span>
+              </div>
+            </button>
+          )}
+
           <button
-            className="group relative bg-gradient-to-r from-green-500 to-emerald-600 text-white px-8 py-5 rounded-2xl font-bold text-lg hover:scale-105 transform transition-all duration-200 shadow-xl hover:shadow-green-500/50"
-            onClick={handleSkip}
+            className="group relative bg-gradient-to-r from-red-500 to-rose-600 text-white px-4 sm:px-8 py-4 sm:py-5 rounded-2xl font-bold text-sm sm:text-lg hover:scale-105 transform transition-all duration-200 shadow-xl hover:shadow-red-500/50 flex-1 sm:flex-none"
+            onClick={resetGame}
           >
-            <div className="flex items-center gap-2">
-              <span className="text-xl">⚡</span>
-              <span>Skip Animation</span>
+            <div className="flex items-center justify-center gap-2">
+              <span className="text-lg sm:text-xl">🔄</span>
+              <span className="hidden sm:inline">Reset All</span>
+              <span className="sm:hidden">Reset</span>
             </div>
           </button>
-        )}
-
-        {(isAnimating || isRevealing || showPreReveal) && (
-          <button
-            className="group relative bg-gradient-to-r from-gray-700 to-gray-800 text-white px-8 py-5 rounded-2xl font-bold text-lg hover:scale-105 transform transition-all duration-200 shadow-xl hover:shadow-gray-500/50"
-            onClick={cancelAllAnimations}
-          >
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🛑</span>
-              <span>Cancel</span>
-            </div>
-          </button>
-        )}
-
-        <button
-          className="group relative bg-gradient-to-r from-red-500 to-rose-600 text-white px-8 py-5 rounded-2xl font-bold text-lg hover:scale-105 transform transition-all duration-200 shadow-xl hover:shadow-red-500/50"
-          onClick={resetGame}
-        >
-          <div className="flex items-center gap-2">
-            <span className="text-xl">🔄</span>
-            <span>Reset All</span>
-          </div>
-        </button>
+        </div>
       </div>
 
-      {/* Pull Results - Enhanced */}
-      <div className="mb-16">
-        <div className="text-center mb-8">
-          <h2 className="text-4xl font-black bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 bg-clip-text text-transparent mb-2">
+      {/* Pull Results - Mobile Responsive */}
+      <div className="mb-12 sm:mb-16">
+        <div className="text-center mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-4xl font-black bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 bg-clip-text text-transparent mb-2">
             🎊 SUMMONING RESULTS 🎊
           </h2>
-          <div className="h-1 w-32 bg-gradient-to-r from-yellow-400 to-purple-600 mx-auto rounded-full"></div>
+          <div className="h-1 w-24 sm:w-32 bg-gradient-to-r from-yellow-400 to-purple-600 mx-auto rounded-full"></div>
         </div>
         
-        {/* Pre-Reveal Crystal Animation - Enhanced */}
+        {/* Pre-Reveal Crystal Animation - Mobile Responsive */}
         {showPreReveal && (
-          <div className="text-center py-20 relative">
+          <div className="text-center py-12 sm:py-20 relative">
             <div className="relative">
-              {/* Enhanced background particles for SSR */}
+              {/* Enhanced background particles for SSR - Mobile optimized */}
               {pullRarity === 'SSR' && (
                 <div className="absolute inset-0 overflow-hidden">
-                  {[...Array(30)].map((_, i) => (
+                  {[...Array(window.innerWidth < 768 ? 15 : 30)].map((_, i) => (
                     <div
                       key={i}
-                      className="absolute animate-ping text-2xl"
+                      className="absolute animate-ping text-lg sm:text-2xl"
                       style={{
                         left: `${Math.random() * 100}%`,
                         top: `${Math.random() * 100}%`,
@@ -479,7 +485,7 @@ const cancelAllAnimations = () => {
                 </div>
               )}
 
-              {/* Enhanced Crystal/Door */}
+              {/* Enhanced Crystal/Door - Mobile responsive */}
               <div className={`inline-block relative ${
                 pullRarity === 'SSR' 
                   ? 'animate-pulse' 
@@ -488,7 +494,7 @@ const cancelAllAnimations = () => {
                   : 'animate-spin'
               }`}>
                 <div className="absolute inset-0 blur-2xl opacity-50">
-                  <div className={`w-40 h-40 rounded-full ${
+                  <div className={`w-24 h-24 sm:w-40 sm:h-40 rounded-full ${
                     pullRarity === 'SSR'
                       ? 'bg-gradient-to-r from-yellow-400 to-red-500'
                       : pullRarity === 'SR'
@@ -497,7 +503,7 @@ const cancelAllAnimations = () => {
                   }`}></div>
                 </div>
                 
-                <div className={`relative w-40 h-40 rounded-full mx-auto mb-6 flex items-center justify-center text-7xl overflow-hidden border-4 ${
+                <div className={`relative w-24 h-24 sm:w-40 sm:h-40 rounded-full mx-auto mb-4 sm:mb-6 flex items-center justify-center text-4xl sm:text-7xl overflow-hidden border-2 sm:border-4 ${
                   pullRarity === 'SSR'
                     ? 'bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 shadow-2xl shadow-yellow-500/50 border-yellow-300'
                     : pullRarity === 'SR'
@@ -514,9 +520,9 @@ const cancelAllAnimations = () => {
                 </div>
               </div>
 
-              {/* Enhanced pull rarity text */}
-              <div className="mt-6">
-                <p className={`text-4xl font-black mb-3 ${
+              {/* Enhanced pull rarity text - Mobile responsive */}
+              <div className="mt-4 sm:mt-6 px-4">
+                <p className={`text-2xl sm:text-4xl font-black mb-2 sm:mb-3 ${
                   pullRarity === 'SSR'
                     ? 'text-yellow-400 animate-pulse drop-shadow-glow'
                     : pullRarity === 'SR'
@@ -524,13 +530,13 @@ const cancelAllAnimations = () => {
                     : 'text-blue-400 drop-shadow-lg'
                 }`}>
                   {pullRarity === 'SSR' 
-                    ? '🌟 LEGENDARY SUMMON! 🌟' 
+                    ? '🌟 LEGENDARY! 🌟' 
                     : pullRarity === 'SR' 
-                    ? '💜 RARE SUMMON! 💜' 
-                    : '💙 STANDARD SUMMON 💙'
+                    ? '💜 RARE! 💜' 
+                    : '💙 STANDARD 💙'
                   }
                 </p>
-                <p className="text-lg text-gray-300 font-medium">
+                <p className="text-sm sm:text-lg text-gray-300 font-medium">
                   {pullRarity === 'SSR' 
                     ? 'Ultra rare waifus incoming...' 
                     : pullRarity === 'SR' 
@@ -544,21 +550,21 @@ const cancelAllAnimations = () => {
         )}
 
         {isAnimating && !showPreReveal && (
-          <div className="text-center py-16">
+          <div className="text-center py-12 sm:py-16">
             <div className="relative inline-block">
-              <div className="absolute inset-0 rounded-full border-4 border-purple-500/20 w-20 h-20"></div>
-              <div className="animate-spin rounded-full h-20 w-20 border-4 border-purple-500 border-t-transparent"></div>
+              <div className="absolute inset-0 rounded-full border-4 border-purple-500/20 w-16 h-16 sm:w-20 sm:h-20"></div>
+              <div className="animate-spin rounded-full h-16 w-16 sm:h-20 sm:w-20 border-4 border-purple-500 border-t-transparent"></div>
             </div>
-            <p className="mt-6 text-xl text-gray-300 font-medium">✨ Summoning your waifus... ✨</p>
+            <p className="mt-4 sm:mt-6 text-lg sm:text-xl text-gray-300 font-medium">✨ Summoning your waifus... ✨</p>
           </div>
         )}
 
         {!isAnimating && results.length > 0 && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-6 lg:gap-8">
             {results.map((char, idx) => (
               <div
                 key={idx}
-                className={`group relative overflow-hidden rounded-3xl shadow-2xl transform hover:scale-105 transition-all duration-500 border-2 ${
+                className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl transform hover:scale-105 transition-all duration-500 border-2 ${
                   char.tier === 'SSR'
                     ? 'bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 shadow-yellow-500/50 border-yellow-300 hover:shadow-yellow-500/70'
                     : char.tier === 'SR'
@@ -574,8 +580,8 @@ const cancelAllAnimations = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                   
-                  {/* Enhanced tier badge */}
-                  <div className={`absolute top-3 right-3 px-3 py-2 rounded-xl text-sm font-black shadow-lg ${
+                  {/* Enhanced tier badge - Mobile responsive */}
+                  <div className={`absolute top-2 sm:top-3 right-2 sm:right-3 px-2 sm:px-3 py-1 sm:py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-black shadow-lg ${
                     char.tier === 'SSR' ? 'bg-yellow-500 text-black border-2 border-yellow-300' :
                     char.tier === 'SR' ? 'bg-purple-600 text-white border-2 border-purple-400' : 
                     'bg-blue-600 text-white border-2 border-blue-400'
@@ -583,21 +589,21 @@ const cancelAllAnimations = () => {
                     {char.tier}
                   </div>
 
-                  {/* Rarity stars */}
-                  <div className="absolute top-3 left-3 flex gap-1">
+                  {/* Rarity stars - Mobile responsive */}
+                  <div className="absolute top-2 sm:top-3 left-2 sm:left-3 flex gap-1">
                     {[...Array(char.tier === 'SSR' ? 5 : char.tier === 'SR' ? 4 : 3)].map((_, i) => (
-                      <span key={i} className="text-yellow-400 text-sm drop-shadow-lg">⭐</span>
+                      <span key={i} className="text-yellow-400 text-xs sm:text-sm drop-shadow-lg">⭐</span>
                     ))}
                   </div>
                 </div>
                 
-                <div className="p-5 text-center bg-black/40 backdrop-blur-sm">
-                  <p className="font-black text-white text-base leading-tight">{char.name}</p>
+                <div className="p-3 sm:p-5 text-center bg-black/40 backdrop-blur-sm">
+                  <p className="font-black text-white text-xs sm:text-base leading-tight">{char.name}</p>
                 </div>
 
                 {/* Hover glow effect */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                  <div className={`absolute inset-0 rounded-3xl ${
+                  <div className={`absolute inset-0 rounded-2xl sm:rounded-3xl ${
                     char.tier === 'SSR' ? 'shadow-[0_0_30px_rgba(251,191,36,0.5)]' :
                     char.tier === 'SR' ? 'shadow-[0_0_30px_rgba(168,85,247,0.5)]' :
                     'shadow-[0_0_30px_rgba(59,130,246,0.5)]'
@@ -609,26 +615,26 @@ const cancelAllAnimations = () => {
         )}
       </div>
 
-      {/* Collection - Enhanced */}
+      {/* Collection - Mobile Responsive */}
       <div>
-        <div className="text-center mb-8">
-          <h2 className="text-4xl font-black bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent mb-2">
+        <div className="text-center mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-4xl font-black bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent mb-2">
             📚 WAIFU COLLECTION 📚
           </h2>
-          <div className="h-1 w-32 bg-gradient-to-r from-cyan-400 to-purple-600 mx-auto rounded-full mb-3"></div>
-          <p className="text-lg text-gray-400">
+          <div className="h-1 w-24 sm:w-32 bg-gradient-to-r from-cyan-400 to-purple-600 mx-auto rounded-full mb-3"></div>
+          <p className="text-sm sm:text-lg text-gray-400">
             {Object.keys(collection).length} Unique Characters Collected
           </p>
         </div>
         
         {Object.keys(collection).length === 0 ? (
-          <div className="text-center py-20 bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-3xl border border-slate-700/50 backdrop-blur-sm">
-            <div className="text-6xl mb-4">😢</div>
-            <p className="text-2xl text-gray-400 font-medium">No waifus yet!</p>
-            <p className="text-lg text-gray-500 mt-2">Start summoning to build your collection!</p>
+          <div className="text-center py-12 sm:py-20 bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl sm:rounded-3xl border border-slate-700/50 backdrop-blur-sm mx-4 sm:mx-0">
+            <div className="text-4xl sm:text-6xl mb-4">😢</div>
+            <p className="text-xl sm:text-2xl text-gray-400 font-medium">No waifus yet!</p>
+            <p className="text-sm sm:text-lg text-gray-500 mt-2">Start summoning to build your collection!</p>
           </div>
         ) : (
-          <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 2xl:grid-cols-10 gap-6">
+          <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 xl:grid-cols-12 gap-3 sm:gap-4 lg:gap-6">
             {Object.values(collection)
               .sort((a, b) => {
                 const tierOrder = { SSR: 3, SR: 2, R: 1 }
@@ -637,7 +643,7 @@ const cancelAllAnimations = () => {
               .map((char) => (
               <div
                 key={char.name}
-                className="group relative overflow-hidden rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 transition-all duration-300 transform hover:scale-110 shadow-xl hover:shadow-2xl border border-slate-600/50 hover:border-slate-500"
+                className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 transition-all duration-300 transform hover:scale-110 shadow-lg sm:shadow-xl hover:shadow-2xl border border-slate-600/50 hover:border-slate-500"
               >
                 <div className="aspect-square relative">
                   <img
@@ -647,26 +653,26 @@ const cancelAllAnimations = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                   
-                  {/* Enhanced count badge */}
-                  <div className="absolute top-2 right-2 bg-gradient-to-r from-black/90 to-gray-900/90 text-white px-2 py-1 rounded-lg text-xs font-bold border border-gray-600 shadow-lg">
+                  {/* Enhanced count badge - Mobile responsive */}
+                  <div className="absolute top-1 sm:top-2 right-1 sm:right-2 bg-gradient-to-r from-black/90 to-gray-900/90 text-white px-1 sm:px-2 py-0.5 sm:py-1 rounded text-xs font-bold border border-gray-600 shadow-lg">
                     x{char.count}
                   </div>
                   
-                  {/* Enhanced tier indicator */}
-                  <div className={`absolute bottom-2 left-2 w-4 h-4 rounded-full border-2 border-white shadow-lg ${
+                  {/* Enhanced tier indicator - Mobile responsive */}
+                  <div className={`absolute bottom-1 sm:bottom-2 left-1 sm:left-2 w-3 h-3 sm:w-4 sm:h-4 rounded-full border-2 border-white shadow-lg ${
                     char.tier === 'SSR' ? 'bg-yellow-400' :
                     char.tier === 'SR' ? 'bg-purple-500' : 'bg-blue-500'
                   }`}></div>
 
-                  {/* Rarity stars */}
-                  <div className="absolute top-2 left-2 flex gap-1">
+                  {/* Rarity stars - Mobile responsive */}
+                  <div className="absolute top-1 sm:top-2 left-1 sm:left-2 flex gap-0.5 sm:gap-1">
                     {[...Array(char.tier === 'SSR' ? 3 : char.tier === 'SR' ? 2 : 1)].map((_, i) => (
                       <span key={i} className="text-yellow-400 text-xs drop-shadow-lg">⭐</span>
                     ))}
                   </div>
                 </div>
                 
-                <div className="p-3 text-center">
+                <div className="p-2 sm:p-3 text-center">
                   <p className="font-bold text-white text-xs leading-tight truncate mb-1">{char.name}</p>
                   <p className={`text-xs font-bold ${
                     char.tier === 'SSR' ? 'text-yellow-400' :
@@ -674,9 +680,9 @@ const cancelAllAnimations = () => {
                   }`}>{char.tier}</p>
                 </div>
 
-                {/* Hover glow */}
+                {/* Hover glow - Mobile responsive */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                  <div className={`absolute inset-0 rounded-2xl ${
+                  <div className={`absolute inset-0 rounded-xl sm:rounded-2xl ${
                     char.tier === 'SSR' ? 'shadow-[0_0_20px_rgba(251,191,36,0.3)]' :
                     char.tier === 'SR' ? 'shadow-[0_0_20px_rgba(168,85,247,0.3)]' :
                     'shadow-[0_0_20px_rgba(59,130,246,0.3)]'
@@ -688,70 +694,82 @@ const cancelAllAnimations = () => {
         )}
       </div>
 
-      {/* Contact Footer - NEW */}
-      <div className="mt-20">
+      {/* Contact Footer - Mobile Responsive */}
+      <div className="mt-12 sm:mt-20">
         <div className="text-center">
-          <div className="inline-block relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-pink-600 via-purple-600 to-pink-600 rounded-3xl blur-xl opacity-30 animate-pulse"></div>
-            <div className="relative bg-gradient-to-r from-pink-600/10 via-purple-600/10 to-pink-600/10 backdrop-blur-md border border-pink-500/30 p-1 rounded-3xl">
-              <div className="bg-slate-900/80 backdrop-blur-sm px-8 py-8 rounded-2xl">
+          <div className="inline-block relative w-full max-w-2xl">
+            <div className="absolute inset-0 bg-gradient-to-r from-pink-600 via-purple-600 to-pink-600 rounded-2xl sm:rounded-3xl blur-xl opacity-30 animate-pulse"></div>
+            <div className="relative bg-gradient-to-r from-pink-600/10 via-purple-600/10 to-pink-600/10 backdrop-blur-md border border-pink-500/30 p-1 rounded-2xl sm:rounded-3xl mx-4 sm:mx-auto">
+              <div className="bg-slate-900/80 backdrop-blur-sm px-4 sm:px-8 py-6 sm:py-8 rounded-xl sm:rounded-2xl">
                 
-                {/* Request Text */}
-                <div className="mb-6">
-                  <h3 className="text-2xl font-black bg-gradient-to-r from-pink-400 via-purple-400 to-pink-400 bg-clip-text text-transparent mb-3">
-                    💌 Want to Request More Waifus? 💌
+                {/* Request Text - Mobile responsive */}
+                <div className="mb-4 sm:mb-6">
+                  <h3 className="text-xl sm:text-2xl font-black bg-gradient-to-r from-pink-400 via-purple-400 to-pink-400 bg-clip-text text-transparent mb-2 sm:mb-3">
+                    💌 Want More Waifus? 💌
                   </h3>
-                  <p className="text-gray-300 text-lg font-medium">
-                    Hit me up on WhatsApp or Telegram to add your favorite characters!
+                  <p className="text-gray-300 text-sm sm:text-lg font-medium">
+                    Hit me up to add your favorite characters!
                   </p>
                 </div>
 
-                {/* Contact Info */}
-                <div className="space-y-4 mb-6">
+                {/* Contact Info - Mobile responsive */}
+                <div className="space-y-3 sm:space-y-4 mb-4 sm:mb-6">
                   {/* WhatsApp */}
-                  <div className="flex items-center justify-center gap-3 p-4 bg-green-500/10 rounded-2xl border border-green-500/30 hover:bg-green-500/20 transition-all duration-300">
-                    <span className="text-2xl">📱</span>
+                  <a
+                    href="https://wa.me/6283875095310"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 sm:gap-3 p-3 sm:p-4 bg-green-500/10 rounded-xl sm:rounded-2xl border border-green-500/30 hover:bg-green-500/20 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-green-500/30"
+                  >
+                    <span className="text-xl sm:text-2xl">📱</span>
                     <div className="text-left">
-                      <p className="text-sm text-gray-400 font-medium">WhatsApp</p>
-                      <p className="text-green-400 font-bold text-lg">083875095310</p>
+                      <p className="text-xs sm:text-sm text-gray-400 font-medium">WhatsApp</p>
+                      <p className="text-green-400 font-bold text-sm sm:text-lg">Greed - 083875095310</p>
                     </div>
-                  </div>
+                    <span className="text-xs sm:text-sm text-gray-400 opacity-75 group-hover:opacity-100">↗</span>
+                  </a>
 
                   {/* Telegram */}
-                  <div className="flex items-center justify-center gap-3 p-4 bg-blue-500/10 rounded-2xl border border-blue-500/30 hover:bg-blue-500/20 transition-all duration-300">
-                    <span className="text-2xl">✈️</span>
+                  <a
+                    href="https://t.me/grreeedd1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 sm:gap-3 p-3 sm:p-4 bg-blue-500/10 rounded-xl sm:rounded-2xl border border-blue-500/30 hover:bg-blue-500/20 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-blue-500/30"
+                  >
+                    <span className="text-xl sm:text-2xl">✈️</span>
                     <div className="text-left">
-                      <p className="text-sm text-gray-400 font-medium">Telegram</p>
-                      <p className="text-blue-400 font-bold text-lg">@grreeedd1</p>
+                      <p className="text-xs sm:text-sm text-gray-400 font-medium">Telegram</p>
+                      <p className="text-blue-400 font-bold text-sm sm:text-lg">Grace - @grreeedd1</p>
                     </div>
-                  </div>
+                    <span className="text-xs sm:text-sm text-gray-400 opacity-75 group-hover:opacity-100">↗</span>
+                  </a>
                 </div>
 
-                {/* GitHub Link */}
-                <div className="border-t border-gray-700/50 pt-6">
-                  <p className="text-gray-400 text-sm mb-3">Check out the source code:</p>
+                {/* GitHub Link - Mobile responsive */}
+                <div className="border-t border-gray-700/50 pt-4 sm:pt-6">
+                  <p className="text-gray-400 text-xs sm:text-sm mb-2 sm:mb-3">Check out the source code:</p>
                   <a
                     href="https://github.com/Greeezzz"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 rounded-xl font-bold text-white transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-gray-500/30"
+                    className="group inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 rounded-lg sm:rounded-xl font-bold text-white transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-gray-500/30 text-sm sm:text-base"
                   >
-                    <span className="text-xl">⭐</span>
+                    <span className="text-lg sm:text-xl">⭐</span>
                     <span>GitHub - Chelo</span>
-                    <span className="text-sm opacity-75 group-hover:opacity-100">↗</span>
+                    <span className="text-xs sm:text-sm opacity-75 group-hover:opacity-100">↗</span>
                   </a>
                 </div>
 
-                {/* Divider */}
-                <div className="flex items-center gap-4 mt-6 pt-6 border-t border-gray-700/50">
+                {/* Divider - Mobile responsive */}
+                <div className="flex items-center gap-2 sm:gap-4 mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-gray-700/50">
                   <div className="h-px flex-1 bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
-                  <span className="text-2xl">🎮</span>
+                  <span className="text-lg sm:text-2xl">🎮</span>
                   <div className="h-px flex-1 bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
                 </div>
 
-                {/* Footer Text */}
-                <div className="mt-6">
-                  <p className="text-gray-500 text-sm">
+                {/* Footer Text - Mobile responsive */}
+                <div className="mt-4 sm:mt-6">
+                  <p className="text-gray-500 text-xs sm:text-sm">
                     Made with 💜 by <span className="text-purple-400 font-semibold">Greed</span>
                   </p>
                   <p className="text-gray-600 text-xs mt-1">
