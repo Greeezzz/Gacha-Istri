@@ -3,39 +3,39 @@ import './App.css'
 
 // Gambar karakter (simulasi URL dari public folder / CDN)
 const characterImages = {
-  'Shorekeeper': '/img/shorekeeper.jpg',
-  'Zani': '/img/zani.jpg',
-  'Citlali': '/img/citlali.jpeg',
-  'Kurumi Tokisaki': '/img/kurumi.jpeg',
-  'Mikasa Ackerman': '/img/mikasa.jpeg',
-  'Asuna Yuuki': '/img/asuna.jpeg',
-  'Kurisu Makise': '/img/kurisu.jpeg',
-  'Mai Sakurajima': '/img/mai.jpeg',
-  'Violet Evergarden': '/img/violet.jpeg',
-  'Megumin': '/img/megumin.jpeg',
-  'Rem': '/img/rem.jpeg',
-  'Hu Tao': '/img/hu-tao.jpeg',
-  'Sakura Haruno': '/img/sakura.jpeg',
-  'Ochaco Uraraka': '/img/uraraka.jpeg',
-  'Momo Yaoyorozu': '/img/momo.jpeg',
-  'Nico Yazawa': '/img/nico.jpeg',
-  'Yui Hirasawa': '/img/yui.jpeg',
-  'Rikka Takanashi': '/img/rikka.jpeg',
-  'Kagome Higurashi': '/img/kagome.jpeg',
-  'Taiga Aisaka': '/img/taiga.jpeg',
-  'Chitoge Kirisaki': '/img/chitoge.jpeg',
-  'Ryo Yamada': '/img/ryo.jpeg',
-  'Alya' : '/img/alya.jpeg',
-  'Yuki': '/img/yuki.jpeg',
-  'Herta' : '/img/herta.jpeg',
-  'Madoka Yuzuhara': '/img/madoka.jpeg',
-  'Reze' : '/img/reze.jpg',
-  'Makima' : '/img/makima.jpg',
-  'Quanxi': '/img/quanxi.jpeg',
-  'Power': '/img/power.jpeg',
-  'Chisato Nikishigi': '/img/chisato.jpeg',
-  'Elaina' : '/img/elaina.jpeg',
-  'Takina Inoue': '/img/takina.jpeg',
+  'Shorekeeper': `${import.meta.env.BASE_URL}img/shorekeeper.jpg`,
+  'Zani': `${import.meta.env.BASE_URL}img/zani.jpg`,
+  'Citlali': `${import.meta.env.BASE_URL}img/citlali.jpeg`,
+  'Kurumi Tokisaki': `${import.meta.env.BASE_URL}img/kurumi.jpeg`,
+  'Mikasa Ackerman': `${import.meta.env.BASE_URL}img/mikasa.jpeg`,
+  'Asuna Yuuki': `${import.meta.env.BASE_URL}img/asuna.jpeg`,
+  'Kurisu Makise': `${import.meta.env.BASE_URL}img/kurisu.jpeg`,
+  'Mai Sakurajima': `${import.meta.env.BASE_URL}img/mai.jpeg`,
+  'Violet Evergarden': `${import.meta.env.BASE_URL}img/violet.jpeg`,
+  'Megumin': `${import.meta.env.BASE_URL}img/megumin.jpeg`,
+  'Rem': `${import.meta.env.BASE_URL}img/rem.jpeg`,
+  'Hu Tao': `${import.meta.env.BASE_URL}img/hu-tao.jpeg`,
+  'Sakura Haruno': `${import.meta.env.BASE_URL}img/sakura.jpeg`,
+  'Ochaco Uraraka': `${import.meta.env.BASE_URL}img/uraraka.jpeg`,
+  'Momo Yaoyorozu': `${import.meta.env.BASE_URL}img/momo.jpeg`,
+  'Nico Yazawa': `${import.meta.env.BASE_URL}img/nico.jpeg`,
+  'Yui Hirasawa': `${import.meta.env.BASE_URL}img/yui.jpeg`,
+  'Rikka Takanashi': `${import.meta.env.BASE_URL}img/rikka.jpeg`,
+  'Kagome Higurashi': `${import.meta.env.BASE_URL}img/kagome.jpeg`,
+  'Taiga Aisaka': `${import.meta.env.BASE_URL}img/taiga.jpeg`,
+  'Chitoge Kirisaki': `${import.meta.env.BASE_URL}img/chitoge.jpeg`,
+  'Ryo Yamada': `${import.meta.env.BASE_URL}img/ryo.jpeg`,
+  'Alya' : `${import.meta.env.BASE_URL}img/alya.jpeg`,
+  'Yuki': `${import.meta.env.BASE_URL}img/yuki.jpeg`,
+  'Herta' : `${import.meta.env.BASE_URL}img/herta.jpeg`,
+  'Madoka Yuzuhara': `${import.meta.env.BASE_URL}img/madoka.jpeg`,
+  'Reze' : `${import.meta.env.BASE_URL}img/reze.jpg`,
+  'Makima' : `${import.meta.env.BASE_URL}img/makima.jpg`,
+  'Quanxi': `${import.meta.env.BASE_URL}img/quanxi.jpeg`,
+  'Power': `${import.meta.env.BASE_URL}img/power.jpeg`,
+  'Chisato Nikishigi': `${import.meta.env.BASE_URL}img/chisato.jpeg`,
+  'Elaina' : `${import.meta.env.BASE_URL}img/elaina.jpeg`,
+  'Takina Inoue': `${import.meta.env.BASE_URL}img/takina.jpeg`,
 }
 
 const characters = {
@@ -709,34 +709,22 @@ const cancelAllAnimations = () => {
                 {/* Contact Info */}
                 <div className="space-y-4 mb-6">
                   {/* WhatsApp */}
-                  <a
-                    href="https://wa.me/6283875095310"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-3 p-4 bg-green-500/10 rounded-2xl border border-green-500/30 hover:bg-green-500/20 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-green-500/30"
-                  >
+                  <div className="flex items-center justify-center gap-3 p-4 bg-green-500/10 rounded-2xl border border-green-500/30 hover:bg-green-500/20 transition-all duration-300">
                     <span className="text-2xl">📱</span>
                     <div className="text-left">
                       <p className="text-sm text-gray-400 font-medium">WhatsApp</p>
-                      <p className="text-green-400 font-bold text-lg">Greed - 083875095310</p>
+                      <p className="text-green-400 font-bold text-lg">083875095310</p>
                     </div>
-                    <span className="text-sm text-gray-400 opacity-75 group-hover:opacity-100">↗</span>
-                  </a>
+                  </div>
 
                   {/* Telegram */}
-                  <a
-                    href="https://t.me/grreeedd1"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-3 p-4 bg-blue-500/10 rounded-2xl border border-blue-500/30 hover:bg-blue-500/20 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-blue-500/30"
-                  >
+                  <div className="flex items-center justify-center gap-3 p-4 bg-blue-500/10 rounded-2xl border border-blue-500/30 hover:bg-blue-500/20 transition-all duration-300">
                     <span className="text-2xl">✈️</span>
                     <div className="text-left">
                       <p className="text-sm text-gray-400 font-medium">Telegram</p>
-                      <p className="text-blue-400 font-bold text-lg">Grace - @grreeedd1</p>
+                      <p className="text-blue-400 font-bold text-lg">@grreeedd1</p>
                     </div>
-                    <span className="text-sm text-gray-400 opacity-75 group-hover:opacity-100">↗</span>
-                  </a>
+                  </div>
                 </div>
 
                 {/* GitHub Link */}
