@@ -1,72 +1,88 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Design tokens — see DESIGN.md. Channels are space-separated RGB so Tailwind can apply alpha. */
+:root {
+  --ink: 11 11 12;
+  --ink-2: 20 20 22;
+  --ink-3: 30 30 33;
+  --paper: 237 232 221;
+  --mute: 142 138 128;
+  --danger: 255 107 94;
+
+  --tier-r: 143 163 184;
+  --tier-sr: 183 166 255;
+  --tier-ssr: 242 184 75;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: rgb(var(--ink));
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: rgb(var(--ink));
+    color: rgb(var(--paper));
+    font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  img {
+    display: block;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--paper));
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: rgb(var(--tier-ssr));
+    color: rgb(var(--ink));
+  }
+}
+
+@layer components {
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-label text-mute;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 px-5 font-mono text-xs font-medium uppercase tracking-label transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply bg-paper text-ink hover:bg-ssr disabled:bg-paper/30 disabled:text-ink/60 disabled:hover:bg-paper/30;
+  }
+  .btn-ghost {
+    @apply border border-paper/30 text-paper hover:border-paper hover:bg-paper/5 disabled:border-line disabled:text-mute disabled:hover:bg-transparent;
+  }
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--mute) / 0.5) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
